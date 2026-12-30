@@ -12,7 +12,7 @@
   min-height: 100vh;
   min-height: 100svh;
   padding-top: calc(var(--nav-h) + clamp(20px, 5vh, 56px));
-  padding-bottom: clamp(126px, 13vh, 148px); /* the scroll cue (centered, ~100px tall) sits clear of the hiring note */
+  padding-bottom: clamp(126px, 13vh, 148px); /* the scroll cue (centered, ~100px tall) sits clear of the CTA row */
   touch-action: pan-y; /* vertical scroll stays native; horizontal drags orbit the scene */
 }
 
@@ -384,105 +384,6 @@ html.is-orbiting * {
 }
 :root[data-lang="zh"] .hero__lede.is-phrased {
   word-break: keep-all; /* hero.js put a <wbr> before every word: break only there */
-}
-
-/* ------------------------------------------------------------ hiring notice
-   A quiet announcement under the CTA row: hairline glass note, amber "signal" tag with a static dot, then the sentence
-   flowing on from the tag (so phones get a compact 4-line note instead of tag + paragraph). */
-.hero__hiring {
-  position: relative;
-  max-width: 36rem;
-  margin-top: clamp(16px, 2.6vh, 24px);
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--panel);
-  color: var(--text-2);
-  font-size: var(--fs-sm);
-  line-height: 1.6;
-  text-shadow: none; /* the copy's halo would smear the small type */
-  text-wrap: pretty;
-}
-@supports (background: color-mix(in srgb, red 50%, transparent)) {
-  .hero__hiring {
-    background: color-mix(in srgb, var(--panel-solid) 78%, transparent); /* readable over the brightest points */
-  }
-}
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .hero__hiring {
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-  }
-}
-.hero__hiring-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55em;
-  margin-right: 0.7em;
-  padding: 0.3em 0.6em;
-  border: 1px solid rgba(var(--accent-3-rgb), 0.5);
-  border-radius: var(--r-xs);
-  background: rgba(var(--accent-3-rgb), 0.1);
-  color: var(--accent-3);
-  font-size: var(--fs-micro);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  text-transform: uppercase;
-  vertical-align: 0.08em;
-  white-space: nowrap;
-}
-.hero__hiring-tag::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.hero__hiring-text {
-  display: inline; /* flows on from the tag */
-  margin: 0;
-}
-.hero__hiring-text .link {
-  color: var(--text);
-  font-weight: 500;
-  white-space: nowrap; /* the mailto link never splits across two lines */
-}
-.hero__hiring-text.is-phrased {
-  word-break: keep-all;
-}
-/* where the note has its full 36rem (700-899px stacked, 1100px and up): tag and sentence are two columns, so both text lines
-   start at the same x. Narrower columns, phones and short landscape keep the flowing note, which would gain a line here. */
-@media (min-width: 700px) and (max-width: 899px) and (min-height: 501px), (min-width: 1100px) and (min-height: 501px) {
-  .hero__hiring {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0.8em;
-    align-items: baseline;
-  }
-  .hero__hiring-tag {
-    margin-right: 0;
-    justify-self: start;
-  }
-  .hero__hiring-text {
-    display: block;
-  }
-}
-:root[data-lang="zh"] .hero__hiring-text {
-  text-wrap: pretty;
-}
-@media (pointer: coarse) {
-  .hero__hiring-text .link::after {
-    content: "";
-    position: absolute;
-    inset: -14px -6px; /* a 44px tap zone around the link without changing the line */
-  }
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero__hiring-text .link:hover {
-    color: var(--accent);
-  }
 }
 
 /* ------------------------------------------------------------------ HUD */
@@ -918,7 +819,6 @@ html.js .hero__hud {
 .hero__copy > :nth-child(4) { --hd: 3; }
 .hero__copy > :nth-child(5) { --hd: 4; }
 .hero__copy > :nth-child(6) { --hd: 5; }
-.hero__copy > :nth-child(7) { --hd: 6; }
 html.js .hero__hud {
   animation-delay: 0.4s;
 }
@@ -941,7 +841,7 @@ html.js .hero__hud {
 @media (max-height: 820px) and (min-width: 900px) {
   .hero {
     padding-top: calc(var(--nav-h) + clamp(12px, 3vh, 32px));
-    padding-bottom: clamp(100px, 13vh, 110px); /* short cue (28px line) + the hiring note above it */
+    padding-bottom: clamp(100px, 13vh, 110px); /* short cue (28px line) + the CTA row above it */
   }
   .hero__name {
     --name-fs: clamp(3.3rem, 0.4rem + 12.5vh, 7rem);
@@ -1016,13 +916,6 @@ html.js .hero__hud {
   .hero__scroll {
     display: none;
   }
-  .hero__hiring {
-    margin-top: 10px;
-    padding: 7px 12px;
-    font-size: 0.8125rem;
-    line-height: 1.5;
-  }
-
   /* HUD: no telemetry, progress bar or captions (nothing simulated is shown, so the sim tag goes too) */
   .hero__hud {
     min-width: 0;
@@ -1151,9 +1044,8 @@ html.js .hero__hud {
   }
   .hero__lede { order: 6; color: var(--text); }
   .hero__cta { order: 7; }
-  .hero__hiring { order: 8; }
   .hero__hud {
-    order: 9;
+    order: 8;
     max-width: 520px;
     margin-top: 32px;
   }
@@ -1302,7 +1194,7 @@ html.no-webgl .hero::before {
 
 /* ------------------------------------------------------------ calm dark
    Dark theme: neutrals plus the one soft accent (active chip, primary button). No colored glows or halos; amber stays
-   on the tiny Hiring tag and the "@" only. The light theme keeps the rules above unchanged. */
+   on the "@" only. The light theme keeps the rules above unchanged. */
 :root:not([data-theme="light"]) .hero::after {
   --vf: var(--text-3);
   opacity: 0.3;

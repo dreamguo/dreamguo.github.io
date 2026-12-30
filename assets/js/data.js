@@ -35,7 +35,7 @@
       email: 'im.guomengqi@gmail.com',
       location: { en: 'Singapore', zh: '新加坡' },
       coords: '1.3521°N 103.8198°E',
-      updated: { en: 'Nov 2026', zh: '2026 年 11 月' },
+      updated: { en: 'Dec 2026', zh: '2026 年 12 月' },
       year: 2026,
     },
 
@@ -156,10 +156,6 @@
     /* ==================================================================== */
     /* type: paper | career | award      sort: 'YYYY-MM' (ordering only)     */
     news: [
-      {
-        type: 'event', date: '12.2026', sort: '2026-12',
-        text: { en: 'Heading to **NeurIPS 2026** in Sydney this December. Come say hi!', zh: '将于 12 月赴悉尼参加 **NeurIPS 2026**，欢迎交流！' },
-      },
       {
         type: 'paper', date: '10.2026', sort: '2026-10', paper: 'tinyastral',
         text: { en: 'Released [TinyAstral](https://garfield-kh.github.io/TinyAstral/) on arXiv: evolving a frozen robot planner’s harness, then distilling it into a 4B manipulation agent that runs on a real arm.', zh: '在 arXiv 发布 [TinyAstral](https://garfield-kh.github.io/TinyAstral/)：冻结机器人规划器、只让它的 harness 自我进化，再蒸馏成可在真机上闭环运行的 4B 操作智能体。' },
@@ -665,7 +661,7 @@
       'sec.about.title': { en: 'Seeing the world in *3D*', zh: '用 *3D* 看世界' },
       'sec.about.kicker': { en: 'From 3D vision research to spatial foundation models.', zh: '从 3D 视觉研究走向空间基础模型。' },
       'sec.news.title': { en: 'Latest *news*', zh: '最新*动态*' },
-      'sec.news.kicker': { en: 'Papers, career, awards and events, newest first.', zh: '论文、经历、荣誉与活动，按时间倒序。' },
+      'sec.news.kicker': { en: 'Papers, career, and awards, newest first.', zh: '论文、经历与荣誉，按时间倒序。' },
       'sec.research.title': { en: 'Selected *research*', zh: '代表性*研究*' },
       'sec.research.kicker': { en: 'Reconstruction, understanding and generation of the 3D world — from NeRF to Gaussian splatting to 4D — and, lately, efficient LLM serving.', zh: '3D 世界的重建、理解与生成⁠——从 NeRF、高斯泼溅到 4D，以及近期的高效大模型推理。' },
       'sec.journey.title': { en: 'The *path* so far', zh: '一路*走来*' },
@@ -673,7 +669,7 @@
       'sec.recognition.title': { en: 'Recognition & *service*', zh: '荣誉与学术*服务*' },
       'sec.recognition.kicker': { en: 'Awards, publication record, reviewing and skills.', zh: '奖项、论文产出、审稿服务与技能。' },
       'sec.contact.title': { en: "Let’s *talk*", zh: '来*聊聊*吧' },
-      'sec.contact.kicker': { en: 'Always happy to chat about 3D vision and embodied AI, and looking for interns and Ph.D. students.', zh: '欢迎交流 3D 视觉与具身智能；也在招募实习生和博士生。' },
+      'sec.contact.kicker': { en: 'Always happy to chat about 3D vision and embodied AI.', zh: '欢迎交流 3D 视觉与具身智能。' },
 
       'hero.eyebrow': { en: 'Singapore · 1.3521°N 103.8198°E', zh: '新加坡 · 1.3521°N 103.8198°E' },
       'hero.role': { en: 'Senior Staff Engineer', zh: '资深主任工程师' },
@@ -681,11 +677,6 @@
       'hero.lede': {
         en: 'I work on multimodal and spatial foundation models and embodied AI. My Ph.D. at\u00A0NUS (2026) focused on how machines reconstruct, understand and generate the 3D world.',
         zh: '我从事多模态与空间基础模型、具身智能的研究与开发。2026 年于 NUS 获博士学位，博士期间研究机器如何重建、理解并生成 3D 世界。',
-      },
-      'hero.hiring.tag': { en: 'Hiring', zh: '招募中' },
-      'hero.hiring.text': {
-        en: 'I’m looking for prospective interns\u00A0/ Ph.D. students to work on 3D\u00A0/ 4D\u00A0/ embodied AI. Interested in working with me? [Drop me an email](mailto:im.guomengqi@gmail.com).',
-        zh: '我正在招募实习生\u00A0/ 博士生，研究方向为 3D\u00A0/ 4D\u00A0/ 具身智能。如果你有兴趣和我一起工作，欢迎[发邮件](mailto:im.guomengqi@gmail.com)联系我。',
       },
       'hero.cta.research': { en: 'Explore research', zh: '浏览研究' },
       'hero.cta.contact': { en: 'Get in touch', zh: '联系我' },

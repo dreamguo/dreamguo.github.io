@@ -798,12 +798,6 @@
           if (cb.width > 0 && cb.height > 0) right = Math.max(right, cb.right);
         });
       }
-      // the hiring note is a bordered box: its outer edge is what the scene must clear
-      var hire = q('.hero__hiring');
-      if (hire) {
-        var hb0 = hire.getBoundingClientRect();
-        if (hb0.width > 0 && hb0.height > 0) right = Math.max(right, hb0.right);
-      }
       if (right > 0 && right < cw * 0.9) {
         var fw = cw * 0.07;
         var L = right + Math.max(28, cw * 0.022), R = cw - Math.max(14, cw * 0.018); // >= ~32px between the copy and the stage

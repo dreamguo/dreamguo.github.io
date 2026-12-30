@@ -466,7 +466,7 @@
   // zh only; a MutationObserver re-phrases text the modules (re)render. The hero lede is phrased by hero.js, the hero
   // is not observed at all. Engines without Intl.Segmenter keep the plain CSS behavior (line-break: strict).
   var phrasing = (function () {
-    var ROOTS = '#about-body, #news-body, #research-body, #journey-body, #recognition-body, #contact-body, #site-footer, .section-head, .hero__hiring-text';
+    var ROOTS = '#about-body, #news-body, #research-body, #journey-body, #recognition-body, #contact-body, #site-footer, .section-head';
     var PROSE = 'p, li, dd, figcaption, .section-head__kicker';
     var SKIP = 'code, pre, textarea, [data-nophrase], .hero__lede';
     var CJK = /[\u3400-\u9fff\uf900-\ufaff]{2}/;

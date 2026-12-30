@@ -36,7 +36,6 @@
       location: { en: 'Singapore', zh: '新加坡' },
       coords: '1.3521°N 103.8198°E',
       updated: { en: 'Dec 2026', zh: '2026 年 12 月' },
-      year: 2026,
     },
 
     links: [
@@ -162,11 +161,11 @@
       },
       {
         type: 'paper', date: '10.2026', sort: '2026-10', paper: 'duorate',
-        text: { en: 'Released [DuoRate](https://arxiv.org/abs/2610.13328) on arXiv: per-expert precision allocation for Mixture-of-Experts serving (under review).', zh: '在 arXiv 发布 [DuoRate](https://arxiv.org/abs/2610.13328)：面向混合专家模型推理的逐专家精度分配（投稿中）。' },
+        text: { en: 'Released [DuoRate](https://arxiv.org/abs/2610.13328) on arXiv: per-expert precision allocation for Mixture-of-Experts serving.', zh: '在 arXiv 发布 [DuoRate](https://arxiv.org/abs/2610.13328)：面向混合专家模型推理的逐专家精度分配。' },
       },
       {
         type: 'paper', date: '10.2026', sort: '2026-10', paper: 'stagq',
-        text: { en: 'Released [StagQ](https://arxiv.org/abs/2610.05977) on arXiv: constraint-driven multi-precision weight quantization for LLMs (under review).', zh: '在 arXiv 发布 [StagQ](https://arxiv.org/abs/2610.05977)：面向大语言模型的约束驱动多精度权重量化（投稿中）。' },
+        text: { en: 'Released [StagQ](https://arxiv.org/abs/2610.05977) on arXiv: constraint-driven multi-precision weight quantization for LLMs.', zh: '在 arXiv 发布 [StagQ](https://arxiv.org/abs/2610.05977)：面向大语言模型的约束驱动多精度权重量化。' },
       },
       {
         type: 'award', date: '09.2026', sort: '2026-09',
@@ -284,6 +283,7 @@
           code: 'https://github.com/Garfield-kh/TinyAstral',
           project: 'https://garfield-kh.github.io/TinyAstral/',
           weights: 'https://huggingface.co/kehong/TinyAstral-weights',
+          dataset: 'https://huggingface.co/datasets/kehong/TinyAstral-SFT',
           cann: 'https://gitcode.com/cann/cann-recipes-embodied-ai',
         },
         teaser: { type: 'image', src: 'assets/img/papers/tinyastral.jpg', video: 'assets/video/tinyastral-promo.mp4', alt: { en: 'TinyAstral Figure 2: evolve the harness around a frozen ~180B teacher, distill its traces into a 0.8B–4B student, deploy the student in the same harness on six benchmarks and a real arm', zh: 'TinyAstral 图 2：围绕冻结的约 180B 教师进化 harness，把其轨迹蒸馏成 0.8B–4B 学生，再在同一 harness 中部署到六个基准和真实机械臂' } },
@@ -295,7 +295,7 @@
         title: 'DuoRate: Two-Rate Per-Expert Precision Allocation for Mixture-of-Experts Serving',
         authors: [a(ME), a('Zhe Wei'), a('Yuan Yuan'), a('Jiunn Bin Lim'), a('Boyi Pan'), a('Michael Bi Mi')],
         venue: 'arXiv', year: 2026, kind: 'preprint',
-        venueLong: { en: 'Preprint · arXiv:2610.13328 · under review', zh: '预印本 · arXiv:2610.13328 · 投稿中' },
+        venueLong: { en: 'Preprint · arXiv:2610.13328', zh: '预印本 · arXiv:2610.13328' },
         badge: 'arXiv 2026',
         selected: true,
         tldr: {
@@ -314,7 +314,7 @@
         title: 'StagQ: Constraint-Driven Multi-Precision Weight Quantization for LLMs',
         authors: [a('Zhe Wei'), a(ME), a('Yuan Yuan'), a('Jiunn Bin Lim'), a('Boyi Pan'), a('Michael Bi Mi')],
         venue: 'arXiv', year: 2026, kind: 'preprint',
-        venueLong: { en: 'Preprint · arXiv:2610.05977 · under review', zh: '预印本 · arXiv:2610.05977 · 投稿中' },
+        venueLong: { en: 'Preprint · arXiv:2610.05977', zh: '预印本 · arXiv:2610.05977' },
         badge: 'arXiv 2026',
         selected: true,
         tldr: {
@@ -335,7 +335,7 @@
         venue: 'NeurIPS', year: 2025, kind: 'conference',
         venueLong: { en: 'Advances in Neural Information Processing Systems 38 (NeurIPS 2025) · Poster', zh: '神经信息处理系统大会 NeurIPS 2025（Poster）' },
         badge: 'NeurIPS 2025',
-        selected: true, isNew: true,
+        selected: true,
         tldr: {
           en: 'Pose-free novel-view synthesis for dynamic scenes from a single monocular video: motion-aware bundle adjustment refines camera poses, then a compact control-point Gaussian splatting model renders the motion efficiently.',
           zh: '面向单目视频动态场景的免位姿新视角合成：先用运动感知的 Bundle Adjustment 优化相机位姿，再以紧凑的控制点高斯泼溅高效建模并渲染运动。',
@@ -353,7 +353,6 @@
           openreview: 'https://openreview.net/forum?id=FDX7EB9CDv',
           poster: 'https://neurips.cc/virtual/2025/loc/san-diego/poster/119055',
         },
-        repo: 'dreamguo/4D3R', stars: 2,
         teaser: { type: 'image', src: 'assets/img/papers/4d3r.jpg', alt: { en: '4D3R teaser: pose-free 4D Gaussian splatting from a monocular video', zh: '4D3R 概览图：单目视频的免位姿 4D 高斯泼溅' } },
         bib: { type: 'inproceedings', booktitle: 'Advances in Neural Information Processing Systems (NeurIPS)' },
       },
@@ -398,7 +397,6 @@
           pdf: 'https://arxiv.org/pdf/2407.15648',
           code: 'https://github.com/dreamguo/TreeSBA',
         },
-        repo: 'dreamguo/TreeSBA', stars: 7,
         teaser: { type: 'image', src: 'assets/img/papers/treesba.jpg', video: 'assets/video/treesba-assembly.mp4', alt: { en: 'TreeSBA teaser: multi-view images and predicted LEGO assembly sequence', zh: 'TreeSBA 概览图：多视角图像与预测的乐高拼装序列' } },
         bib: { type: 'inproceedings', booktitle: 'European Conference on Computer Vision (ECCV)' },
       },
@@ -423,7 +421,6 @@
           pdf: 'https://arxiv.org/pdf/2212.10950',
           code: 'https://github.com/dreamguo/UNIKD',
         },
-        repo: 'dreamguo/UNIKD', stars: 3,
         teaser: { type: 'image', src: 'assets/img/papers/unikd.jpg', video: 'assets/video/unikd-scannet.mp4', alt: { en: 'UNIKD teaser: incremental neural implicit reconstruction', zh: 'UNIKD 概览图：增量式神经隐式重建' } },
         bib: { type: 'inproceedings', booktitle: 'European Conference on Computer Vision (ECCV)' },
       },

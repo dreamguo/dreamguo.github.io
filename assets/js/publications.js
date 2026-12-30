@@ -2,7 +2,7 @@
    publications.js — the research section (renders into #research-body).
 
    Toolbar (search + venue/topic chips + results line) → default view
-   (featured NEW paper, selected-paper cards, compact "other" list) or, when a
+   (selected-paper cards, compact "other" list) or, when a
    filter / query is active, one flat card list in data order.
 
    Public API:  Site.pubs = { focus(id), filter(state), reset(), state() }
@@ -12,8 +12,7 @@
      reset()     clear search + all filters
 
    Also: '/' focuses the search field (unless single-key shortcuts are switched
-   off), BibTeX popover (non-modal dialog). Star counts are the static
-   `paper.stars` values from data.js (no network requests).
+   off), BibTeX popover (non-modal dialog).
    ========================================================================== */
 (function () {
   'use strict';
@@ -64,7 +63,6 @@
     'pubs.btn.weights': { en: 'Weights', zh: '权重' },
     'pubs.btn.cann': { en: 'CANN', zh: 'CANN' },
     'pubs.btn.bibtex': { en: 'BibTeX', zh: 'BibTeX' },
-    'pubs.stars': { en: 'GitHub stars', zh: 'GitHub 星标' },
     'pubs.newtab': { en: 'opens in a new tab', zh: '在新标签页打开' },
     'pubs.au.note': { en: ' ({t})', zh: '（{t}）' },
     'pubs.bib.aria': { en: 'BibTeX for {t}', zh: '{t} 的 BibTeX' },
@@ -318,24 +316,6 @@
     if (s.id === 'journal') return ui('pubs.chip.journal');
     if (s.id === 'preprint') return ui('pubs.chip.preprint');
     return s.label || s.id;
-  }
-
-  /* Stars are the static `paper.stars` numbers from data.js: no network requests for star counts.
-     Drop the caches an earlier version of this page may have left in localStorage. */
-  function purgeOldStarCache() {
-    try {
-      var ls = window.localStorage,
-        dead = [];
-      for (var i = 0; i < ls.length; i++) {
-        var k = ls.key(i);
-        if (k && k.indexOf('mq:stars:') === 0) dead.push(k);
-      }
-      dead.forEach(function (k) {
-        ls.removeItem(k);
-      });
-    } catch (e) {
-      /* private mode etc. */
-    }
   }
 
   /* ==========================================================================
@@ -644,7 +624,7 @@
     if (l.arxiv)
       out.push({ k: l.journal ? 'arxiv' : 'paper', url: l.arxiv, icon: 'file-text', label: l.journal ? 'pubs.btn.arxiv' : 'pubs.btn.paper', primary: !l.journal });
     if (l.pdf) out.push({ k: 'pdf', url: l.pdf, icon: 'arrow-down', label: 'pubs.btn.pdf', primary: !l.journal && !l.arxiv });
-    if (l.code) out.push({ k: 'code', url: l.code, icon: 'github', label: 'pubs.btn.code', text: S.t(p.codeLabel), stars: p.stars });
+    if (l.code) out.push({ k: 'code', url: l.code, icon: 'github', label: 'pubs.btn.code', text: S.t(p.codeLabel) });
     if (l.project) out.push({ k: 'project', url: l.project, icon: 'globe', label: 'pubs.btn.project' });
     if (l.poster) out.push({ k: 'poster', url: l.poster, icon: 'layers', label: 'pubs.btn.poster' });
     if (l.openreview) out.push({ k: 'openreview', url: l.openreview, icon: 'external', label: 'pubs.btn.openreview' });
@@ -662,17 +642,6 @@
     acts.forEach(function (a) {
       var cls = 'btn btn--ghost btn--sm pub__btn pub__btn--' + a.k + (a.primary ? ' pub__btn--primary' : '');
       var kids = [ico(a.icon, 15), h('span', { class: 'pub__btn-t' }, a.text || ui(a.label))];
-      if (typeof a.stars === 'number' && a.stars > 0) {
-        kids.push(
-          h(
-            'span',
-            { class: 'pub__stars' },
-            h('span', { class: 'sr-only' }, ' · ' + ui('pubs.stars') + ' '),
-            ico('star', 12, 'pub__star-ico'),
-            h('span', { class: 'pub__starn' }, String(a.stars))
-          )
-        );
-      }
       /* the same 'Paper / PDF / Code' labels repeat on every card: name the paper for screen readers */
       kids.push(h('span', { class: 'sr-only' }, ' — ' + (p.short || p.title)));
       var link = h('a', linkProps(a.url, cls), kids);
@@ -1627,7 +1596,6 @@
     root.classList.add('pubs');
     clear(root);
 
-    purgeOldStarCache();
     buildIndex();
     buildScopes();
 

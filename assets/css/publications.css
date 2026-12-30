@@ -914,20 +914,6 @@ a.pub__au-name {
 .pub__btn--primary .pub__ico {
   color: var(--accent);
 }
-.pub__stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: 3px;
-  padding-left: 9px;
-  border-left: 1px solid var(--line-strong);
-  color: var(--text-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-}
-.pub__stars .pub__ico {
-  color: var(--text-3);
-}
 
 /* --------------------------------------------------------------------------
    Feature (hero) + wide cards: two columns on desktop
